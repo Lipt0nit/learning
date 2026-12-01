@@ -9,12 +9,14 @@ const users = [
 
 const getUserStats = (users) => {
     const activeUsers = users.filter(user => user.isActive).length;
-    const adultUsers = users.filter(user => user.isActive && user.age >= 18).length;
-    const totalUsers = users.length;
-    const averageAge = totalUsers
-        ? users.reduce((sum, user) => sum + user.age, 0) / totalUsers
+    const adultAndActiveUsers = users.filter(user => user.isActive && user.age >= 18);
+    const adultUsers = adultAndActiveUsers.length;
+    const averageAge = adultUsers
+        ? adultAndActiveUsers.reduce((sum, user) => sum + user.age, 0) / adultUsers
         : 0;
-    return { activeUsers, adultUsers, averageAge };
+    const userProfiles = users.map(({ name, age }) => ({ name, age }));
+
+    return { activeUsers, adultUsers, averageAge, userProfiles };
 };
 
 console.log(getUserStats(users));
