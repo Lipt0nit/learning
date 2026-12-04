@@ -9,11 +9,11 @@ const users = [
 function getUserStats(users) {
     const eligibleUsers = users.filter(user => user.isActive && user.age >= 18);
 
-    const averageAge = eligibleUsers
+    const averageAge = eligibleUsers.length > 0
         ? eligibleUsers.reduce((sum, user) => sum + user.age, 0) / eligibleUsers.length
         : 0;
 
-    const names = eligibleUsers.map(({name, age}) => ({name, age}));
+    const names = eligibleUsers.map(user => user.name);
 
     return {averageAge, names};
 }
