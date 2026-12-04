@@ -14,7 +14,7 @@ const getUserStats = (users) => {
     const averageAge = adultUsers
         ? adultAndActiveUsers.reduce((sum, user) => sum + user.age, 0) / adultUsers
         : 0;
-    const userProfiles = users.map(({ name, age }) => ({ name, age }));
+    const userProfiles = adultAndActiveUsers.map(({ name, age }) => ({ name, age }));
 
     return { activeUsers, adultUsers, averageAge, userProfiles };
 };
